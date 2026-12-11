@@ -143,8 +143,8 @@ modules:
 
     sources:
       - type: archive
-        sha256: a18ce0ccec3ecc40b0dd6c4f5132ca934e9fb7c2979717940ff32aee1eb35481
-        url: https://github.com/godotengine/godot/releases/download/4.7.2-stable/godot-4.7.2-stable.tar.xz
+        sha256: c2686fa37cee39830d25424722d9d17a2c942e062efab5792cc0faeae43303d4
+        url: https://github.com/godotengine/godot/releases/download/4.8-stable/godot-4.8-stable.tar.xz
         x-checker-data:
           type: anitya
           project-id: 373975
