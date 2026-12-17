@@ -58,6 +58,17 @@ modules:
     build-commands:
       - mkdir -p /app/jdk
 
+  # Python bindings required by Godot 4.8 when generating compressed certificates.
+  # Install into /app and add its site-packages directory to PYTHONPATH for SCons.
+  - name: python3-zstandard
+    buildsystem: simple
+    build-commands:
+      - pip3 install --no-index --no-build-isolation --prefix=/app .
+    sources:
+      - type: archive
+        url: https://files.pythonhosted.org/packages/source/z/zstandard/zstandard-0.26.0.tar.gz
+        sha256: f8512a3ab00919f3a0352a02478b342bf33f6e71909a07e68a30a87b16c96471
+
   # This section is borrowed from:
   # https://github.com/flathub/org.electronjs.Electron2.BaseApp/blob/c4635368f6c11ace8c1290525da4435d13d9173f/org.electronjs.Electron2.BaseApp.yml#L103
   # https://github.com/flathub/net.lutris.Lutris/blob/76e94a0b80ef3ebc1b9a6b61f47d736f5ddd772c/net.lutris.Lutris.yml#L495
@@ -143,11 +154,12 @@ modules:
 
     sources:
       - type: archive
-        sha256: a18ce0ccec3ecc40b0dd6c4f5132ca934e9fb7c2979717940ff32aee1eb35481
-        url: https://github.com/godotengine/godot/releases/download/4.7.2-stable/godot-4.7.2-stable.tar.xz
+        sha256: c2686fa37cee39830d25424722d9d17a2c942e062efab5792cc0faeae43303d4
+        url: https://github.com/godotengine/godot/releases/download/4.8-stable/godot-4.8-stable.tar.xz
         x-checker-data:
           type: anitya
           project-id: 373975
+          stable-only: true
           url-template: https://github.com/godotengine/godot/releases/download/$version-stable/godot-$version-stable.tar.xz
 
       - type: script
@@ -161,7 +173,9 @@ modules:
         path: org.godotengine.Godot.appdata.xml
 
     build-commands:
-      - python3 /app/bin/scons $SCONS_FLAGS $SCONS_FLAGS_EXTRA target=editor -j "$FLATPAK_BUILDER_N_JOBS"
+      - >
+        PYTHONPATH="$(python3 -c 'import sysconfig; print(sysconfig.get_path("purelib", vars={"base": "/app", "platbase": "/app"}))')${PYTHONPATH:+:$PYTHONPATH}"
+        python3 /app/bin/scons $SCONS_FLAGS $SCONS_FLAGS_EXTRA target=editor -j "$FLATPAK_BUILDER_N_JOBS"
       - install -D -m755 bin/godot.linuxbsd.editor.* /app/bin/godot-bin
       - install -D -m755 godot.sh /app/bin/godot
       - desktop-file-edit --set-icon=$FLATPAK_ID misc/dist/linux/$FLATPAK_ID.desktop
