@@ -56,8 +56,12 @@
     <color type="primary" scheme_preference="dark">#2d3c67</color>
   </branding>
   <releases>
+    <release version="4.8" date="2026-12-10">
+      <description/>
+      <url>https://godotengine.org/releases/4.8/</url>
+    </release>
     <release version="4.7.2" date="2026-08-18">
-      <description></description>
+      <description/>
     </release>
     <release version="4.7.1" date="2026-07-15">
       <description/>

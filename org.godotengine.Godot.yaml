@@ -1,9 +1,9 @@
 app-id: org.godotengine.Godot
 runtime: org.freedesktop.Sdk
-runtime-version: &runtime-version '25.08'
+runtime-version: &runtime-version '26.08'
 sdk: org.freedesktop.Sdk
 add-extensions:
-  org.freedesktop.Sdk.Extension.openjdk17:
+  org.freedesktop.Sdk.Extension.openjdk21:
     directory: jdk
     version: *runtime-version
     no-autodownload: false
@@ -130,8 +130,8 @@ modules:
     buildsystem: simple
     sources:
       - type: archive
-        url: https://github.com/godotengine/godot-accesskit-c-static/releases/download/0.21.2/accesskit-c-0.21.2.zip
-        sha256: 02a08691b78fc6f8f88f6546e997b9f90b4ecbedf5ca5c621dbab144a4b18964
+        url: https://github.com/godotengine/godot-accesskit-c-static/releases/download/0.23.1/accesskit-c-0.23.1.zip
+        sha256: b9b42ccf2443c880afdb69057347c0d359e10865e29c35bff92ef7a4981ec3f7
     build-commands:
       - mkdir -p /app/accesskit-c
       - cp -r include lib /app/accesskit-c/
@@ -143,8 +143,8 @@ modules:
 
     sources:
       - type: archive
-        sha256: a18ce0ccec3ecc40b0dd6c4f5132ca934e9fb7c2979717940ff32aee1eb35481
-        url: https://github.com/godotengine/godot/releases/download/4.7.2-stable/godot-4.7.2-stable.tar.xz
+        sha256: c2686fa37cee39830d25424722d9d17a2c942e062efab5792cc0faeae43303d4
+        url: https://github.com/godotengine/godot/releases/download/4.8-stable/godot-4.8-stable.tar.xz
         x-checker-data:
           type: anitya
           project-id: 373975
